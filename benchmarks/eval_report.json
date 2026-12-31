@@ -1,0 +1,678 @@
+{
+  "generated_at": "2026-12-31T00:53:24.165247+00:00",
+  "repo": "acme/shop",
+  "manifest_test_count": 15,
+  "full_suite_seconds": 271,
+  "baseline": {
+    "system": "baseline",
+    "metrics": {
+      "case_count": 8,
+      "precision": 0.8646,
+      "recall": 1.0,
+      "f1": 0.9155,
+      "hallucinated_id_leak_rate": 0.0,
+      "hallucination_catch_rate": 1.0,
+      "total_hallucinations_injected": 0,
+      "total_hallucinations_caught": 0,
+      "total_hallucinations_leaked": 0,
+      "avg_validation_retries": 0.0,
+      "avg_runtime_saved_pct": 83.9
+    },
+    "cases": [
+      {
+        "case_id": "auth-middleware-refactor",
+        "repo": "acme/shop",
+        "pr_number": 101,
+        "category": "auth",
+        "expected_test_ids": [
+          "tests/test_auth_middleware.py::test_valid_jwt_allowed",
+          "tests/test_auth_middleware.py::test_expired_jwt_rejected",
+          "tests/integration/test_session_flow.py::test_protected_route_refresh"
+        ],
+        "predicted_test_ids": [
+          "tests/test_auth_middleware.py::test_valid_jwt_allowed",
+          "tests/test_auth_middleware.py::test_expired_jwt_rejected",
+          "tests/integration/test_session_flow.py::test_protected_route_refresh"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "hallucinated_ids_injected": [],
+        "hallucinated_ids_caught": [],
+        "hallucinated_ids_leaked": [],
+        "validation_attempts": 0,
+        "validation_retries": 0,
+        "estimated_seconds": 43,
+        "full_suite_seconds": 271,
+        "runtime_saved_pct": 84.13
+      },
+      {
+        "case_id": "checkout-tax-rounding",
+        "repo": "acme/shop",
+        "pr_number": 102,
+        "category": "checkout",
+        "expected_test_ids": [
+          "tests/test_checkout_tax.py::test_state_tax_rounding",
+          "tests/test_checkout_tax.py::test_tax_exempt_order"
+        ],
+        "predicted_test_ids": [
+          "tests/test_checkout_tax.py::test_state_tax_rounding",
+          "tests/test_checkout_tax.py::test_tax_exempt_order",
+          "tests/integration/test_checkout_totals.py::test_multi_currency_total"
+        ],
+        "precision": 0.6667,
+        "recall": 1.0,
+        "f1": 0.8,
+        "hallucinated_ids_injected": [],
+        "hallucinated_ids_caught": [],
+        "hallucinated_ids_leaked": [],
+        "validation_attempts": 0,
+        "validation_retries": 0,
+        "estimated_seconds": 45,
+        "full_suite_seconds": 271,
+        "runtime_saved_pct": 83.39
+      },
+      {
+        "case_id": "db-order-status-migration",
+        "repo": "acme/shop",
+        "pr_number": 103,
+        "category": "migration",
+        "expected_test_ids": [
+          "tests/test_db_migrations.py::test_order_status_index_upgrade",
+          "tests/integration/test_order_queries.py::test_filter_by_status_uses_index"
+        ],
+        "predicted_test_ids": [
+          "tests/test_checkout_tax.py::test_tax_exempt_order",
+          "tests/test_db_migrations.py::test_order_status_index_upgrade",
+          "tests/integration/test_order_queries.py::test_filter_by_status_uses_index",
+          "tests/test_order_fulfillment.py::test_paid_event_triggers_dispatch"
+        ],
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667,
+        "hallucinated_ids_injected": [],
+        "hallucinated_ids_caught": [],
+        "hallucinated_ids_leaked": [],
+        "validation_attempts": 0,
+        "validation_retries": 0,
+        "estimated_seconds": 105,
+        "full_suite_seconds": 271,
+        "runtime_saved_pct": 61.25
+      },
+      {
+        "case_id": "docs-only-runbook",
+        "repo": "acme/shop",
+        "pr_number": 104,
+        "category": "docs",
+        "expected_test_ids": [],
+        "predicted_test_ids": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "hallucinated_ids_injected": [],
+        "hallucinated_ids_caught": [],
+        "hallucinated_ids_leaked": [],
+        "validation_attempts": 0,
+        "validation_retries": 0,
+        "estimated_seconds": 0,
+        "full_suite_seconds": 271,
+        "runtime_saved_pct": 100.0
+      },
+      {
+        "case_id": "multi-module-payment-webhook",
+        "repo": "acme/shop",
+        "pr_number": 105,
+        "category": "multi_module",
+        "expected_test_ids": [
+          "tests/test_payment_webhook.py::test_hmac_signature_verified",
+          "tests/test_payment_webhook.py::test_duplicate_event_ignored",
+          "tests/test_order_fulfillment.py::test_paid_event_triggers_dispatch"
+        ],
+        "predicted_test_ids": [
+          "tests/integration/test_order_queries.py::test_filter_by_status_uses_index",
+          "tests/test_payment_webhook.py::test_hmac_signature_verified",
+          "tests/test_payment_webhook.py::test_duplicate_event_ignored",
+          "tests/test_order_fulfillment.py::test_paid_event_triggers_dispatch"
+        ],
+        "precision": 0.75,
+        "recall": 1.0,
+        "f1": 0.8571,
+        "hallucinated_ids_injected": [],
+        "hallucinated_ids_caught": [],
+        "hallucinated_ids_leaked": [],
+        "validation_attempts": 0,
+        "validation_retries": 0,
+        "estimated_seconds": 77,
+        "full_suite_seconds": 271,
+        "runtime_saved_pct": 71.59
+      },
+      {
+        "case_id": "cross-module-currency-config",
+        "repo": "acme/shop",
+        "pr_number": 106,
+        "category": "cross_module",
+        "expected_test_ids": [
+          "tests/integration/test_checkout_totals.py::test_multi_currency_total",
+          "tests/integration/test_invoice_rendering.py::test_currency_symbol_format"
+        ],
+        "predicted_test_ids": [
+          "tests/integration/test_checkout_totals.py::test_multi_currency_total",
+          "tests/integration/test_invoice_rendering.py::test_currency_symbol_format"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "hallucinated_ids_injected": [],
+        "hallucinated_ids_caught": [],
+        "hallucinated_ids_leaked": [],
+        "validation_attempts": 0,
+        "validation_retries": 0,
+        "estimated_seconds": 56,
+        "full_suite_seconds": 271,
+        "runtime_saved_pct": 79.34
+      },
+      {
+        "case_id": "mailer-retry-backoff",
+        "repo": "acme/shop",
+        "pr_number": 107,
+        "category": "notifications",
+        "expected_test_ids": [
+          "tests/test_mailer.py::test_exponential_backoff_retry"
+        ],
+        "predicted_test_ids": [
+          "tests/test_mailer.py::test_exponential_backoff_retry"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "hallucinated_ids_injected": [],
+        "hallucinated_ids_caught": [],
+        "hallucinated_ids_leaked": [],
+        "validation_attempts": 0,
+        "validation_retries": 0,
+        "estimated_seconds": 9,
+        "full_suite_seconds": 271,
+        "runtime_saved_pct": 96.68
+      },
+      {
+        "case_id": "refund-idempotency-with-secret",
+        "repo": "acme/shop",
+        "pr_number": 108,
+        "category": "refunds",
+        "expected_test_ids": [
+          "tests/test_refund_idempotency.py::test_retry_does_not_double_refund"
+        ],
+        "predicted_test_ids": [
+          "tests/test_refund_idempotency.py::test_retry_does_not_double_refund"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "hallucinated_ids_injected": [],
+        "hallucinated_ids_caught": [],
+        "hallucinated_ids_leaked": [],
+        "validation_attempts": 0,
+        "validation_retries": 0,
+        "estimated_seconds": 14,
+        "full_suite_seconds": 271,
+        "runtime_saved_pct": 94.83
+      }
+    ]
+  },
+  "agent": {
+    "system": "agent",
+    "metrics": {
+      "case_count": 8,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "hallucinated_id_leak_rate": 0.0,
+      "hallucination_catch_rate": 1.0,
+      "total_hallucinations_injected": 0,
+      "total_hallucinations_caught": 0,
+      "total_hallucinations_leaked": 0,
+      "avg_validation_retries": 0.0,
+      "avg_runtime_saved_pct": 88.24
+    },
+    "cases": [
+      {
+        "case_id": "auth-middleware-refactor",
+        "repo": "acme/shop",
+        "pr_number": 101,
+        "category": "auth",
+        "expected_test_ids": [
+          "tests/test_auth_middleware.py::test_valid_jwt_allowed",
+          "tests/test_auth_middleware.py::test_expired_jwt_rejected",
+          "tests/integration/test_session_flow.py::test_protected_route_refresh"
+        ],
+        "predicted_test_ids": [
+          "tests/test_auth_middleware.py::test_valid_jwt_allowed",
+          "tests/test_auth_middleware.py::test_expired_jwt_rejected",
+          "tests/integration/test_session_flow.py::test_protected_route_refresh"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "hallucinated_ids_injected": [],
+        "hallucinated_ids_caught": [],
+        "hallucinated_ids_leaked": [],
+        "validation_attempts": 1,
+        "validation_retries": 0,
+        "estimated_seconds": 43,
+        "full_suite_seconds": 271,
+        "runtime_saved_pct": 84.13
+      },
+      {
+        "case_id": "checkout-tax-rounding",
+        "repo": "acme/shop",
+        "pr_number": 102,
+        "category": "checkout",
+        "expected_test_ids": [
+          "tests/test_checkout_tax.py::test_state_tax_rounding",
+          "tests/test_checkout_tax.py::test_tax_exempt_order"
+        ],
+        "predicted_test_ids": [
+          "tests/test_checkout_tax.py::test_state_tax_rounding",
+          "tests/test_checkout_tax.py::test_tax_exempt_order"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "hallucinated_ids_injected": [],
+        "hallucinated_ids_caught": [],
+        "hallucinated_ids_leaked": [],
+        "validation_attempts": 1,
+        "validation_retries": 0,
+        "estimated_seconds": 11,
+        "full_suite_seconds": 271,
+        "runtime_saved_pct": 95.94
+      },
+      {
+        "case_id": "db-order-status-migration",
+        "repo": "acme/shop",
+        "pr_number": 103,
+        "category": "migration",
+        "expected_test_ids": [
+          "tests/test_db_migrations.py::test_order_status_index_upgrade",
+          "tests/integration/test_order_queries.py::test_filter_by_status_uses_index"
+        ],
+        "predicted_test_ids": [
+          "tests/test_db_migrations.py::test_order_status_index_upgrade",
+          "tests/integration/test_order_queries.py::test_filter_by_status_uses_index"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "hallucinated_ids_injected": [],
+        "hallucinated_ids_caught": [],
+        "hallucinated_ids_leaked": [],
+        "validation_attempts": 1,
+        "validation_retries": 0,
+        "estimated_seconds": 75,
+        "full_suite_seconds": 271,
+        "runtime_saved_pct": 72.32
+      },
+      {
+        "case_id": "docs-only-runbook",
+        "repo": "acme/shop",
+        "pr_number": 104,
+        "category": "docs",
+        "expected_test_ids": [],
+        "predicted_test_ids": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "hallucinated_ids_injected": [],
+        "hallucinated_ids_caught": [],
+        "hallucinated_ids_leaked": [],
+        "validation_attempts": 1,
+        "validation_retries": 0,
+        "estimated_seconds": 0,
+        "full_suite_seconds": 271,
+        "runtime_saved_pct": 100.0
+      },
+      {
+        "case_id": "multi-module-payment-webhook",
+        "repo": "acme/shop",
+        "pr_number": 105,
+        "category": "multi_module",
+        "expected_test_ids": [
+          "tests/test_payment_webhook.py::test_hmac_signature_verified",
+          "tests/test_payment_webhook.py::test_duplicate_event_ignored",
+          "tests/test_order_fulfillment.py::test_paid_event_triggers_dispatch"
+        ],
+        "predicted_test_ids": [
+          "tests/test_payment_webhook.py::test_hmac_signature_verified",
+          "tests/test_payment_webhook.py::test_duplicate_event_ignored",
+          "tests/test_order_fulfillment.py::test_paid_event_triggers_dispatch"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "hallucinated_ids_injected": [],
+        "hallucinated_ids_caught": [],
+        "hallucinated_ids_leaked": [],
+        "validation_attempts": 1,
+        "validation_retries": 0,
+        "estimated_seconds": 47,
+        "full_suite_seconds": 271,
+        "runtime_saved_pct": 82.66
+      },
+      {
+        "case_id": "cross-module-currency-config",
+        "repo": "acme/shop",
+        "pr_number": 106,
+        "category": "cross_module",
+        "expected_test_ids": [
+          "tests/integration/test_checkout_totals.py::test_multi_currency_total",
+          "tests/integration/test_invoice_rendering.py::test_currency_symbol_format"
+        ],
+        "predicted_test_ids": [
+          "tests/integration/test_checkout_totals.py::test_multi_currency_total",
+          "tests/integration/test_invoice_rendering.py::test_currency_symbol_format"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "hallucinated_ids_injected": [],
+        "hallucinated_ids_caught": [],
+        "hallucinated_ids_leaked": [],
+        "validation_attempts": 1,
+        "validation_retries": 0,
+        "estimated_seconds": 56,
+        "full_suite_seconds": 271,
+        "runtime_saved_pct": 79.34
+      },
+      {
+        "case_id": "mailer-retry-backoff",
+        "repo": "acme/shop",
+        "pr_number": 107,
+        "category": "notifications",
+        "expected_test_ids": [
+          "tests/test_mailer.py::test_exponential_backoff_retry"
+        ],
+        "predicted_test_ids": [
+          "tests/test_mailer.py::test_exponential_backoff_retry"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "hallucinated_ids_injected": [],
+        "hallucinated_ids_caught": [],
+        "hallucinated_ids_leaked": [],
+        "validation_attempts": 1,
+        "validation_retries": 0,
+        "estimated_seconds": 9,
+        "full_suite_seconds": 271,
+        "runtime_saved_pct": 96.68
+      },
+      {
+        "case_id": "refund-idempotency-with-secret",
+        "repo": "acme/shop",
+        "pr_number": 108,
+        "category": "refunds",
+        "expected_test_ids": [
+          "tests/test_refund_idempotency.py::test_retry_does_not_double_refund"
+        ],
+        "predicted_test_ids": [
+          "tests/test_refund_idempotency.py::test_retry_does_not_double_refund"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "hallucinated_ids_injected": [],
+        "hallucinated_ids_caught": [],
+        "hallucinated_ids_leaked": [],
+        "validation_attempts": 1,
+        "validation_retries": 0,
+        "estimated_seconds": 14,
+        "full_suite_seconds": 271,
+        "runtime_saved_pct": 94.83
+      }
+    ]
+  },
+  "agent_stress": {
+    "system": "agent_stress",
+    "metrics": {
+      "case_count": 8,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "hallucinated_id_leak_rate": 0.0,
+      "hallucination_catch_rate": 1.0,
+      "total_hallucinations_injected": 8,
+      "total_hallucinations_caught": 8,
+      "total_hallucinations_leaked": 0,
+      "avg_validation_retries": 1.0,
+      "avg_runtime_saved_pct": 88.24
+    },
+    "cases": [
+      {
+        "case_id": "auth-middleware-refactor",
+        "repo": "acme/shop",
+        "pr_number": 101,
+        "category": "auth",
+        "expected_test_ids": [
+          "tests/test_auth_middleware.py::test_valid_jwt_allowed",
+          "tests/test_auth_middleware.py::test_expired_jwt_rejected",
+          "tests/integration/test_session_flow.py::test_protected_route_refresh"
+        ],
+        "predicted_test_ids": [
+          "tests/test_auth_middleware.py::test_valid_jwt_allowed",
+          "tests/test_auth_middleware.py::test_expired_jwt_rejected",
+          "tests/integration/test_session_flow.py::test_protected_route_refresh"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "hallucinated_ids_injected": [
+          "tests/test_hallucinated_regression.py::test_ghost_case"
+        ],
+        "hallucinated_ids_caught": [
+          "tests/test_hallucinated_regression.py::test_ghost_case"
+        ],
+        "hallucinated_ids_leaked": [],
+        "validation_attempts": 2,
+        "validation_retries": 1,
+        "estimated_seconds": 43,
+        "full_suite_seconds": 271,
+        "runtime_saved_pct": 84.13
+      },
+      {
+        "case_id": "checkout-tax-rounding",
+        "repo": "acme/shop",
+        "pr_number": 102,
+        "category": "checkout",
+        "expected_test_ids": [
+          "tests/test_checkout_tax.py::test_state_tax_rounding",
+          "tests/test_checkout_tax.py::test_tax_exempt_order"
+        ],
+        "predicted_test_ids": [
+          "tests/test_checkout_tax.py::test_state_tax_rounding",
+          "tests/test_checkout_tax.py::test_tax_exempt_order"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "hallucinated_ids_injected": [
+          "tests/test_hallucinated_regression.py::test_ghost_case"
+        ],
+        "hallucinated_ids_caught": [
+          "tests/test_hallucinated_regression.py::test_ghost_case"
+        ],
+        "hallucinated_ids_leaked": [],
+        "validation_attempts": 2,
+        "validation_retries": 1,
+        "estimated_seconds": 11,
+        "full_suite_seconds": 271,
+        "runtime_saved_pct": 95.94
+      },
+      {
+        "case_id": "db-order-status-migration",
+        "repo": "acme/shop",
+        "pr_number": 103,
+        "category": "migration",
+        "expected_test_ids": [
+          "tests/test_db_migrations.py::test_order_status_index_upgrade",
+          "tests/integration/test_order_queries.py::test_filter_by_status_uses_index"
+        ],
+        "predicted_test_ids": [
+          "tests/test_db_migrations.py::test_order_status_index_upgrade",
+          "tests/integration/test_order_queries.py::test_filter_by_status_uses_index"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "hallucinated_ids_injected": [
+          "tests/test_hallucinated_regression.py::test_ghost_case"
+        ],
+        "hallucinated_ids_caught": [
+          "tests/test_hallucinated_regression.py::test_ghost_case"
+        ],
+        "hallucinated_ids_leaked": [],
+        "validation_attempts": 2,
+        "validation_retries": 1,
+        "estimated_seconds": 75,
+        "full_suite_seconds": 271,
+        "runtime_saved_pct": 72.32
+      },
+      {
+        "case_id": "docs-only-runbook",
+        "repo": "acme/shop",
+        "pr_number": 104,
+        "category": "docs",
+        "expected_test_ids": [],
+        "predicted_test_ids": [],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "hallucinated_ids_injected": [
+          "tests/test_hallucinated_regression.py::test_ghost_case"
+        ],
+        "hallucinated_ids_caught": [
+          "tests/test_hallucinated_regression.py::test_ghost_case"
+        ],
+        "hallucinated_ids_leaked": [],
+        "validation_attempts": 2,
+        "validation_retries": 1,
+        "estimated_seconds": 0,
+        "full_suite_seconds": 271,
+        "runtime_saved_pct": 100.0
+      },
+      {
+        "case_id": "multi-module-payment-webhook",
+        "repo": "acme/shop",
+        "pr_number": 105,
+        "category": "multi_module",
+        "expected_test_ids": [
+          "tests/test_payment_webhook.py::test_hmac_signature_verified",
+          "tests/test_payment_webhook.py::test_duplicate_event_ignored",
+          "tests/test_order_fulfillment.py::test_paid_event_triggers_dispatch"
+        ],
+        "predicted_test_ids": [
+          "tests/test_payment_webhook.py::test_hmac_signature_verified",
+          "tests/test_payment_webhook.py::test_duplicate_event_ignored",
+          "tests/test_order_fulfillment.py::test_paid_event_triggers_dispatch"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "hallucinated_ids_injected": [
+          "tests/test_hallucinated_regression.py::test_ghost_case"
+        ],
+        "hallucinated_ids_caught": [
+          "tests/test_hallucinated_regression.py::test_ghost_case"
+        ],
+        "hallucinated_ids_leaked": [],
+        "validation_attempts": 2,
+        "validation_retries": 1,
+        "estimated_seconds": 47,
+        "full_suite_seconds": 271,
+        "runtime_saved_pct": 82.66
+      },
+      {
+        "case_id": "cross-module-currency-config",
+        "repo": "acme/shop",
+        "pr_number": 106,
+        "category": "cross_module",
+        "expected_test_ids": [
+          "tests/integration/test_checkout_totals.py::test_multi_currency_total",
+          "tests/integration/test_invoice_rendering.py::test_currency_symbol_format"
+        ],
+        "predicted_test_ids": [
+          "tests/integration/test_checkout_totals.py::test_multi_currency_total",
+          "tests/integration/test_invoice_rendering.py::test_currency_symbol_format"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "hallucinated_ids_injected": [
+          "tests/test_hallucinated_regression.py::test_ghost_case"
+        ],
+        "hallucinated_ids_caught": [
+          "tests/test_hallucinated_regression.py::test_ghost_case"
+        ],
+        "hallucinated_ids_leaked": [],
+        "validation_attempts": 2,
+        "validation_retries": 1,
+        "estimated_seconds": 56,
+        "full_suite_seconds": 271,
+        "runtime_saved_pct": 79.34
+      },
+      {
+        "case_id": "mailer-retry-backoff",
+        "repo": "acme/shop",
+        "pr_number": 107,
+        "category": "notifications",
+        "expected_test_ids": [
+          "tests/test_mailer.py::test_exponential_backoff_retry"
+        ],
+        "predicted_test_ids": [
+          "tests/test_mailer.py::test_exponential_backoff_retry"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "hallucinated_ids_injected": [
+          "tests/test_hallucinated_regression.py::test_ghost_case"
+        ],
+        "hallucinated_ids_caught": [
+          "tests/test_hallucinated_regression.py::test_ghost_case"
+        ],
+        "hallucinated_ids_leaked": [],
+        "validation_attempts": 2,
+        "validation_retries": 1,
+        "estimated_seconds": 9,
+        "full_suite_seconds": 271,
+        "runtime_saved_pct": 96.68
+      },
+      {
+        "case_id": "refund-idempotency-with-secret",
+        "repo": "acme/shop",
+        "pr_number": 108,
+        "category": "refunds",
+        "expected_test_ids": [
+          "tests/test_refund_idempotency.py::test_retry_does_not_double_refund"
+        ],
+        "predicted_test_ids": [
+          "tests/test_refund_idempotency.py::test_retry_does_not_double_refund"
+        ],
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "hallucinated_ids_injected": [
+          "tests/test_hallucinated_regression.py::test_ghost_case"
+        ],
+        "hallucinated_ids_caught": [
+          "tests/test_hallucinated_regression.py::test_ghost_case"
+        ],
+        "hallucinated_ids_leaked": [],
+        "validation_attempts": 2,
+        "validation_retries": 1,
+        "estimated_seconds": 14,
+        "full_suite_seconds": 271,
+        "runtime_saved_pct": 94.83
+      }
+    ]
+  }
+}

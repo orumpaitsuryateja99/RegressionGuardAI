@@ -19,6 +19,7 @@ dependencies = [
 
 [project.scripts]
 regressionguard = "regressionguard:main"
+regressionguard-eval = "regressionguard.evals.cli:main"
 
 [build-system]
 requires = ["uv_build>=0.14.0,<0.15.0"]
