@@ -66,7 +66,13 @@ uv run regressionguard-eval \
   --output-json benchmarks/eval_report.json
 ```
 
-### 3. CLI HITL Runner
+### 3. Read-Only MCP Server (stdio)
+```bash
+# Exposes only: get_pull_request, get_changed_files, get_test_manifest
+uv run regressionguard-mcp
+```
+
+### 4. CLI HITL Runner
 ```bash
 # Non-interactive smoke test
 uv run regressionguard-run --repo acme/shop --pr 101 --auto-decision approve
@@ -75,7 +81,7 @@ uv run regressionguard-run --repo acme/shop --pr 101 --auto-decision approve
 uv run regressionguard-run --repo acme/shop --pr 101
 ```
 
-### 4. FastAPI HITL Service (Pause → Inspect → Resume)
+### 5. FastAPI HITL Service (Pause → Inspect → Resume)
 ```bash
 uv run uvicorn regressionguard.api:app --host 127.0.0.1 --port 8000
 ```
@@ -103,7 +109,7 @@ curl -i -s -X POST http://127.0.0.1:8000/runs \
   -d '{"repo": "evil/unauthorized-repo", "pr_number": 1}'
 ```
 
-### 5. Docker
+### 6. Docker
 ```bash
 docker build -t regressionguard:latest .
 docker run -d --name regressionguard-test -p 8000:8000 regressionguard:latest

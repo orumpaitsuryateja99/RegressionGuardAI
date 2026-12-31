@@ -64,6 +64,9 @@ def _make_provider() -> FixtureContextProvider:
     )
 
 
+from regressionguard.mcp.server import create_mcp_server
+
+
 def test_secret_redaction_api_keys_and_bearer_tokens() -> None:
     policy = SecurityPolicy(allowed_repos={REPO})
     raw_diff = (
@@ -144,3 +147,27 @@ def test_baseline_selector_code_vs_docs_only() -> None:
         manifest,
     )
     assert docs_recs == []
+
+
+@pytest.mark.asyncio
+async def test_mcp_server_registers_only_three_read_only_tools_and_enforces_policy() -> None:
+    server = create_mcp_server()
+    tools = await server.list_tools()
+    assert {tool.name for tool in tools} == {
+        "get_pull_request",
+        "get_changed_files",
+        "get_test_manifest",
+    }
+
+    # Allowed repo succeeds and returns sanitized manifest data.
+    ok_result = await server.call_tool("get_test_manifest", {"repo": "acme/shop"})
+    assert getattr(ok_result, "is_error", False) is False
+
+    # Disallowed repo is blocked by SecurityPolicy.
+    with pytest.raises(Exception) as exc_info:
+        await server.call_tool("get_test_manifest", {"repo": "evil/unauthorized-repo"})
+    assert isinstance(exc_info.value, SecurityError) or isinstance(
+        exc_info.value.__cause__, SecurityError
+    )
+    cause = exc_info.value.__cause__ or exc_info.value
+    assert "allowlist" in str(cause)

@@ -1,2 +1,1 @@
-def main() -> None:
-    print("Hello from regressionguard!")
+"""RegressionGuard AI: stateful LangGraph regression-test selection agent."""

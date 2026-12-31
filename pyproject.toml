@@ -1,7 +1,7 @@
 [project]
 name = "regressionguard"
 version = "0.1.0"
-description = "Add your description here"
+description = "Stateful LangGraph regression-test selection agent backed by a read-only MCP server, SQLite checkpoints, and human-in-the-loop approval."
 readme = "README.md"
 authors = [
     { name = "Suryateja_orumpati", email = "orumpatisuryateja@gmail.com" }
@@ -20,8 +20,8 @@ dependencies = [
 ]
 
 [project.scripts]
-regressionguard = "regressionguard:main"
 regressionguard-eval = "regressionguard.evals.cli:main"
+regressionguard-mcp = "regressionguard.mcp.server:main"
 regressionguard-run = "regressionguard.cli:main"
 
 [build-system]
